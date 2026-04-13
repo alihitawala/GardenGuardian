@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "Plant": {
+      "title": "Plant",
+      "description": "A plant in the user's garden",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner's user ID" },
+        "name": { "type": "string" },
+        "species": { "type": "string" },
+        "variety": { "type": "string" },
+        "healthScore": { "type": "number" },
+        "healthTrend": { "type": "string", "enum": ["improving", "stable", "declining"] },
+        "assessment": { "type": "string" },
+        "lastAssessment": { "type": "string" },
+        "zone": { "type": "string" },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "url": { "type": "string" },
+              "date": { "type": "string" }
+            }
+          }
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": { "type": "string" },
+              "score": { "type": "number" }
+            }
+          }
+        },
+        "dimensionalScores": {
+          "type": "object",
+          "properties": {
+            "foliage": { "type": "number" },
+            "hydration": { "type": "number" },
+            "pests": { "type": "number" },
+            "disease": { "type": "number" },
+            "vigor": { "type": "number" },
+            "fruiting": { "type": "number" }
+          }
+        },
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "priority": { "type": "string", "enum": ["urgent", "moderate", "informational"] },
+              "action": { "type": "string" },
+              "explanation": { "type": "string" },
+              "product": { "type": "string" },
+              "owned": { "type": "boolean" }
+            }
+          }
+        },
+        "watering": {
+          "type": "object",
+          "properties": {
+            "frequency": { "type": "string" },
+            "amount": { "type": "string" },
+            "nextDate": { "type": "string" }
+          }
+        },
+        "conditions": {
+          "type": "object",
+          "properties": {
+            "sun": { "type": "string" },
+            "type": { "type": "string" }
+          }
+        }
+      },
+      "required": ["uid", "name", "species", "healthScore"]
+    },
+    "Supply": {
+      "title": "Supply",
+      "description": "Garden supplies and inventory",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "type": { "type": "string" },
+        "npk": { "type": "string" },
+        "quantity": { "type": "string" },
+        "depleted": { "type": "boolean" }
+      },
+      "required": ["uid", "name", "type"]
+    },
+    "CareLog": {
+      "title": "CareLog",
+      "description": "Historical logs of care actions",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "plantId": { "type": "string" },
+        "date": { "type": "string" },
+        "action": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["uid", "plantId", "date", "action"]
+    },
+    "CarePlan": {
+      "title": "CarePlan",
+      "description": "Structured care plans",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "plantId": { "type": "string" },
+              "action": { "type": "string" },
+              "completed": { "type": "boolean" }
+            }
+          }
+        }
+      },
+      "required": ["uid", "title"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User preferences and location",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "location": { "type": "string" },
+        "climateZone": { "type": "string" },
+        "notifications": { "type": "boolean" }
+      },
+      "required": ["uid"]
+    }
+  },
+  "firestore": {
+    "/plants/{plantId}": {
+      "schema": "Plant",
+      "description": "Collection of plants"
+    },
+    "/supplies/{supplyId}": {
+      "schema": "Supply",
+      "description": "Collection of supplies"
+    },
+    "/careLogs/{logId}": {
+      "schema": "CareLog",
+      "description": "Collection of care logs"
+    },
+    "/carePlans/{planId}": {
+      "schema": "CarePlan",
+      "description": "Collection of care plans"
+    },
+    "/userSettings/{userId}": {
+      "schema": "UserSettings",
+      "description": "User specific settings"
+    }
+  }
+}

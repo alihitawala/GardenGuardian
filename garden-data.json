@@ -1,0 +1,288 @@
+{
+  "plants": [
+    {
+      "id": "p1",
+      "name": "Hass Avocado",
+      "species": "Persea americana",
+      "variety": "Hass",
+      "zone": "Backyard",
+      "conditions": {
+        "sun": "Full Sun",
+        "irrigation": "Drip",
+        "type": "In-ground"
+      },
+      "healthScore": 45,
+      "healthTrend": "declining",
+      "lastAssessment": "2026-04-10",
+      "scores": [
+        { "date": "2026-02-15", "score": 85 },
+        { "date": "2026-03-01", "score": 80 },
+        { "date": "2026-03-15", "score": 70 },
+        { "date": "2026-04-01", "score": 55 },
+        { "date": "2026-04-10", "score": 45 }
+      ],
+      "dimensionalScores": {
+        "foliage": 30,
+        "hydration": 40,
+        "pests": 90,
+        "disease": 60,
+        "vigor": 35,
+        "fruiting": 20
+      },
+      "assessment": "Yellowing and drooping leaves suggest a combination of overwatering and iron chlorosis. New growth is stunted.",
+      "recommendations": [
+        {
+          "id": "r1",
+          "priority": "urgent",
+          "action": "Apply iron chelate",
+          "explanation": "Interveinal chlorosis on new leaves indicates iron deficiency, common in high pH soils.",
+          "product": "EDDHA Chelated Iron",
+          "owned": true
+        },
+        {
+          "id": "r2",
+          "priority": "moderate",
+          "action": "Reduce watering frequency",
+          "explanation": "Drooping leaves and low hydration score despite regular watering suggest root stress from overwatering.",
+          "product": null,
+          "owned": false
+        }
+      ],
+      "watering": {
+        "nextDate": "2026-04-15",
+        "amount": "10 gallons",
+        "frequency": "Weekly"
+      },
+      "photos": [
+        { "id": "ph1", "url": "https://picsum.photos/seed/avocado1/800/600", "date": "2026-04-10" },
+        { "id": "ph2", "url": "https://picsum.photos/seed/avocado2/800/600", "date": "2026-04-01" }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Santa Rosa Plum",
+      "species": "Prunus salicina",
+      "variety": "Santa Rosa",
+      "zone": "Backyard",
+      "conditions": {
+        "sun": "Full Sun",
+        "irrigation": "In-ground",
+        "type": "In-ground"
+      },
+      "healthScore": 92,
+      "healthTrend": "improving",
+      "lastAssessment": "2026-04-12",
+      "scores": [
+        { "date": "2026-02-15", "score": 20 },
+        { "date": "2026-03-01", "score": 40 },
+        { "date": "2026-03-15", "score": 75 },
+        { "date": "2026-04-01", "score": 88 },
+        { "date": "2026-04-12", "score": 92 }
+      ],
+      "dimensionalScores": {
+        "foliage": 95,
+        "hydration": 90,
+        "pests": 95,
+        "disease": 95,
+        "vigor": 90,
+        "fruiting": 80
+      },
+      "assessment": "Tree is waking up beautifully from dormancy. Lush green foliage and strong new growth visible.",
+      "recommendations": [],
+      "watering": {
+        "nextDate": "2026-04-14",
+        "amount": "15 gallons",
+        "frequency": "Every 4 days"
+      },
+      "photos": [
+        { "id": "ph3", "url": "https://picsum.photos/seed/plum1/800/600", "date": "2026-04-12" }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Bougainvillea",
+      "species": "Bougainvillea spectabilis",
+      "variety": "Gold Rush",
+      "zone": "Side Yard",
+      "conditions": {
+        "sun": "Partial Sun",
+        "irrigation": "Hand water",
+        "type": "Near fence"
+      },
+      "healthScore": 55,
+      "healthTrend": "stable",
+      "lastAssessment": "2026-04-08",
+      "scores": [
+        { "date": "2026-03-01", "score": 30 },
+        { "date": "2026-03-15", "score": 45 },
+        { "date": "2026-04-01", "score": 50 },
+        { "date": "2026-04-08", "score": 55 }
+      ],
+      "dimensionalScores": {
+        "foliage": 40,
+        "hydration": 60,
+        "pests": 100,
+        "disease": 100,
+        "vigor": 50,
+        "fruiting": 10
+      },
+      "assessment": "Recovering from winter dormancy. Bare stems are starting to show tiny new shoots. Needs patience and warmth.",
+      "recommendations": [
+        {
+          "id": "r3",
+          "priority": "informational",
+          "action": "Wait for warmer weather",
+          "explanation": "Bougainvillea is sensitive to cold and will push more growth as overnight temperatures rise.",
+          "product": null,
+          "owned": false
+        }
+      ],
+      "watering": {
+        "nextDate": "2026-04-13",
+        "amount": "2 gallons",
+        "frequency": "Twice weekly"
+      },
+      "photos": [
+        { "id": "ph4", "url": "https://picsum.photos/seed/boug1/800/600", "date": "2026-04-08" }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "Curry Leaf Tree",
+      "species": "Murraya koenigii",
+      "variety": "Standard",
+      "zone": "Side Yard",
+      "conditions": {
+        "sun": "Partial Sun",
+        "irrigation": "Hand water",
+        "type": "Pot"
+      },
+      "healthScore": 78,
+      "healthTrend": "improving",
+      "lastAssessment": "2026-04-11",
+      "scores": [
+        { "date": "2026-03-01", "score": 50 },
+        { "date": "2026-03-15", "score": 55 },
+        { "date": "2026-04-01", "score": 70 },
+        { "date": "2026-04-11", "score": 78 }
+      ],
+      "dimensionalScores": {
+        "foliage": 75,
+        "hydration": 80,
+        "pests": 95,
+        "disease": 95,
+        "vigor": 80,
+        "fruiting": 0
+      },
+      "assessment": "Responding well to iron treatment. New leaves are coming in dark green. Overall vigor is increasing.",
+      "recommendations": [],
+      "watering": {
+        "nextDate": "2026-04-14",
+        "amount": "1 gallon",
+        "frequency": "Every 3 days"
+      },
+      "photos": [
+        { "id": "ph5", "url": "https://picsum.photos/seed/curry1/800/600", "date": "2026-04-11" }
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "Owari Satsuma Mandarin",
+      "species": "Citrus reticulata",
+      "variety": "Owari Satsuma",
+      "zone": "Backyard",
+      "conditions": {
+        "sun": "Full Sun",
+        "irrigation": "Drip",
+        "type": "In-ground"
+      },
+      "healthScore": 68,
+      "healthTrend": "stable",
+      "lastAssessment": "2026-04-09",
+      "scores": [
+        { "date": "2026-03-01", "score": 60 },
+        { "date": "2026-03-15", "score": 62 },
+        { "date": "2026-04-01", "score": 65 },
+        { "date": "2026-04-09", "score": 68 }
+      ],
+      "dimensionalScores": {
+        "foliage": 60,
+        "hydration": 85,
+        "pests": 90,
+        "disease": 90,
+        "vigor": 65,
+        "fruiting": 40
+      },
+      "assessment": "Recovering from iron chlorosis. Some older leaves still show yellowing, but new flush is looking healthier.",
+      "recommendations": [
+        {
+          "id": "r4",
+          "priority": "moderate",
+          "action": "Apply citrus fertilizer",
+          "explanation": "Spring flush needs nitrogen and micronutrients to support new growth and upcoming flowering.",
+          "product": "Organic Citrus Fertilizer",
+          "owned": true
+        }
+      ],
+      "watering": {
+        "nextDate": "2026-04-15",
+        "amount": "8 gallons",
+        "frequency": "Weekly"
+      },
+      "photos": [
+        { "id": "ph6", "url": "https://picsum.photos/seed/mandarin1/800/600", "date": "2026-04-09" }
+      ]
+    }
+  ],
+  "supplies": [
+    {
+      "id": "s1",
+      "name": "EDDHA Chelated Iron",
+      "brand": "GrowMore",
+      "type": "Micronutrient",
+      "npk": "0-0-0",
+      "quantity": "1 lb",
+      "depleted": false
+    },
+    {
+      "id": "s2",
+      "name": "Organic Citrus Fertilizer",
+      "brand": "Down To Earth",
+      "type": "Fertilizer",
+      "npk": "6-3-3",
+      "quantity": "5 lbs",
+      "depleted": false
+    },
+    {
+      "id": "s3",
+      "name": "Neem Oil Spray",
+      "brand": "Bonide",
+      "type": "Pesticide/Fungicide",
+      "npk": null,
+      "quantity": "32 oz",
+      "depleted": false
+    }
+  ],
+  "careLogs": [
+    { "id": "l1", "plantId": "p1", "date": "2026-04-08", "action": "Watered", "notes": "Deep soak" },
+    { "id": "l2", "plantId": "p4", "date": "2026-04-10", "action": "Fertilized", "notes": "Applied iron chelate", "supplyId": "s1" }
+  ],
+  "carePlans": [
+    {
+      "id": "cp1",
+      "title": "Spring Awakening Plan",
+      "description": "Essential tasks for the start of the growing season.",
+      "tasks": [
+        { "id": "t1", "plantId": "p1", "action": "Apply iron chelate", "completed": false },
+        { "id": "t2", "plantId": "p5", "action": "Apply citrus fertilizer", "completed": false },
+        { "id": "t3", "plantId": "p2", "action": "Prune water sprouts", "completed": true }
+      ]
+    }
+  ],
+  "zones": ["Backyard", "Side Yard", "Front Yard"],
+  "settings": {
+    "location": "Bay Area, CA",
+    "zipCode": "94043",
+    "climateZone": "USDA Zone 9b"
+  }
+}

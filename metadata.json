@@ -1,0 +1,7 @@
+{
+  "name": "Garden Guardian",
+  "description": "AI-powered garden management: identify plants, track health, and manage supplies with just a photo.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
