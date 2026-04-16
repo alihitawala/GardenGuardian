@@ -57,12 +57,12 @@ export default function SupplyView({ data, onRefresh, onScanSupply, onNavigateTo
     <div className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-serif font-bold text-[#5A5A40]">Supply Inventory</h2>
-          <p className="text-[#5A5A40]/70 italic">Manage your fertilizers, pesticides, and amendments.</p>
+          <h2 className="text-3xl font-serif font-bold text-[#333333]">Supply Inventory</h2>
+          <p className="text-[#333333]/70 italic">Manage your fertilizers, pesticides, and amendments.</p>
         </div>
         <button 
           onClick={onScanSupply}
-          className="flex items-center gap-2 bg-[#5A5A40] text-white px-4 py-2 rounded-xl font-medium shadow-lg shadow-[#5A5A40]/20 active:scale-95 transition-transform"
+          className="flex items-center gap-2 bg-[#556B2F] text-white px-4 py-2 rounded-xl font-medium shadow-lg shadow-[#556B2F]/20 active:scale-95 transition-transform"
         >
           <Camera size={20} />
           <span>Scan Product</span>
@@ -70,7 +70,7 @@ export default function SupplyView({ data, onRefresh, onScanSupply, onNavigateTo
       </header>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5A5A40]/40" size={18} />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#556B2F]/40" size={18} />
         <Input 
           placeholder="Search supplies..." 
           className="pl-10 bg-white border-[#e5e5e0] rounded-xl"
@@ -90,11 +90,14 @@ export default function SupplyView({ data, onRefresh, onScanSupply, onNavigateTo
           />
         ))}
 
-        <button className="flex flex-col items-center justify-center gap-4 p-8 rounded-3xl border-2 border-dashed border-[#e5e5e0] hover:bg-white hover:border-[#5A5A40]/20 transition-all group">
-          <div className="w-12 h-12 rounded-full bg-[#f5f5f0] flex items-center justify-center text-[#5A5A40]/40 group-hover:bg-[#5A5A40] group-hover:text-white transition-colors">
+        <button 
+          onClick={onScanSupply}
+          className="flex flex-col items-center justify-center gap-4 p-8 rounded-3xl border-2 border-dashed border-[#e5e5e0] hover:bg-white hover:border-[#556B2F]/20 transition-all group"
+        >
+          <div className="w-12 h-12 rounded-full bg-[#FAF9F6] flex items-center justify-center text-[#556B2F]/40 group-hover:bg-[#556B2F] group-hover:text-white transition-colors">
             <Plus size={24} />
           </div>
-          <p className="font-bold text-sm uppercase tracking-widest text-[#5A5A40]/40">Add Manually</p>
+          <p className="font-bold text-sm uppercase tracking-widest text-[#556B2F]/40">Add Manually</p>
         </button>
       </div>
 
@@ -117,21 +120,30 @@ interface SupplyCardProps {
 }
 
 function SupplyCard({ supply, onDelete, onToggleDepleted, onClick }: SupplyCardProps) {
+  const [hqImgError, setHqImgError] = React.useState(false);
+  const [thumbImgError, setThumbImgError] = React.useState(false);
+
   return (
     <Card 
       className={`border-[#e5e5e0] shadow-sm hover:shadow-md transition-all overflow-hidden cursor-pointer group ${supply.depleted ? "opacity-60" : ""}`}
       onClick={onClick}
     >
-      <div className="aspect-video bg-[#f5f5f0] relative overflow-hidden">
-        {supply.thumbnailUrl ? (
+      <div className="aspect-video bg-[#f5f5f0] relative overflow-hidden flex items-center justify-center">
+        {!hqImgError && supply.highQualityImageUrl ? (
           <img 
-            src={supply.thumbnailUrl} 
+            src={supply.highQualityImageUrl} 
             alt={supply.name} 
             className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform"
             referrerPolicy="no-referrer"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = "https://picsum.photos/seed/garden-product/400/225";
-            }}
+            onError={() => setHqImgError(true)}
+          />
+        ) : !thumbImgError && supply.uploadedImgUrl ? (
+          <img 
+            src={supply.uploadedImgUrl} 
+            alt={supply.name} 
+            className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform"
+            referrerPolicy="no-referrer"
+            onError={() => setThumbImgError(true)}
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-[#5A5A40]/20">

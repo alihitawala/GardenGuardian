@@ -18,8 +18,8 @@ service cloud.firestore {
     // Collection: carePlans
     // Fields: uid, title, description, tasks[]
     //
-    // Collection: userSettings
-    // Fields: uid, location, climateZone, notifications
+    // Collection: settings
+    // Fields: location, climateZone, zipCode
     //
     // ===============================================================
 
@@ -73,7 +73,7 @@ service cloud.firestore {
     function isValidCareLog(data) {
       return data.uid is string &&
              data.plantId is string &&
-             data.date is string &&
+             data.timestamp is string &&
              data.action is string;
     }
 
@@ -82,8 +82,10 @@ service cloud.firestore {
              data.title is string && data.title.size() > 0;
     }
 
-    function isValidUserSettings(data) {
-      return data.uid is string;
+    function isValidSettings(data) {
+      return (!('location' in data) || data.location is string) &&
+             (!('climateZone' in data) || data.climateZone is string) &&
+             (!('zipCode' in data) || data.zipCode is string);
     }
 
     // ===============================================================
@@ -118,10 +120,10 @@ service cloud.firestore {
       allow delete: if isDocOwner() || isAdmin();
     }
 
-    match /userSettings/{userId} {
+    match /settings/{userId} {
       allow read: if isOwner(userId) || isAdmin();
-      allow create: if isOwner(userId) && isValidUserSettings(request.resource.data);
-      allow update: if isOwner(userId) && isValidUserSettings(request.resource.data);
+      allow create: if isOwner(userId) && isValidSettings(request.resource.data);
+      allow update: if isOwner(userId) && isValidSettings(request.resource.data);
       allow delete: if isAdmin();
     }
 

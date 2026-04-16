@@ -23,6 +23,12 @@ describe('dataUtils', () => {
       expect(prepared.photos![0].url).toBe(url);
     });
 
+    it('should include representativeImageUrl if provided', () => {
+      const result = { name: 'Rose', representativeImageUrl: 'https://example.com/rose.jpg' };
+      const prepared = preparePlantData(result, 'u1', 'url', []);
+      expect(prepared.representativeImageUrl).toBe('https://example.com/rose.jpg');
+    });
+
     it('should handle missing healthScore by defaulting to 50', () => {
       const prepared = preparePlantData({ name: 'Basil' }, 'u1', 'url', []);
       expect(prepared.healthScore).toBe(50);
@@ -32,7 +38,7 @@ describe('dataUtils', () => {
     it('should initialize nested objects if missing', () => {
       const prepared = preparePlantData({ name: 'Basil' }, 'u1', 'url', []);
       expect(prepared.watering).toBeDefined();
-      expect(prepared.watering!.nextDate).toBe('TBD');
+      expect(prepared.watering!.nextTimestamp).toBeDefined();
       expect(prepared.conditions).toBeDefined();
       expect(prepared.conditions!.sun).toBe('Full Sun');
       expect(prepared.dimensionalScores).toBeDefined();
@@ -57,7 +63,7 @@ describe('dataUtils', () => {
       expect(prepared.plantId).toBe('p1');
       expect(prepared.uid).toBe('u1');
       expect(prepared.action).toBe('Watered');
-      expect(prepared.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(prepared.timestamp).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
     });
   });
 });

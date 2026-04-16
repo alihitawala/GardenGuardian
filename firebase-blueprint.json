@@ -12,7 +12,7 @@
         "healthScore": { "type": "number" },
         "healthTrend": { "type": "string", "enum": ["improving", "stable", "declining"] },
         "assessment": { "type": "string" },
-        "lastAssessment": { "type": "string" },
+        "lastAssessmentTimestamp": { "type": "string" },
         "zone": { "type": "string" },
         "photos": {
           "type": "array",
@@ -21,7 +21,7 @@
             "properties": {
               "id": { "type": "string" },
               "url": { "type": "string" },
-              "date": { "type": "string" }
+              "timestamp": { "type": "string" }
             }
           }
         },
@@ -30,7 +30,7 @@
           "items": {
             "type": "object",
             "properties": {
-              "date": { "type": "string" },
+              "timestamp": { "type": "string" },
               "score": { "type": "number" }
             }
           }
@@ -64,8 +64,9 @@
           "type": "object",
           "properties": {
             "frequency": { "type": "string" },
+            "frequencyDays": { "type": "number" },
             "amount": { "type": "string" },
-            "nextDate": { "type": "string" }
+            "nextTimestamp": { "type": "string" }
           }
         },
         "conditions": {
@@ -100,11 +101,11 @@
       "properties": {
         "uid": { "type": "string" },
         "plantId": { "type": "string" },
-        "date": { "type": "string" },
+        "timestamp": { "type": "string" },
         "action": { "type": "string" },
         "notes": { "type": "string" }
       },
-      "required": ["uid", "plantId", "date", "action"]
+      "required": ["uid", "plantId", "timestamp", "action"]
     },
     "CarePlan": {
       "title": "CarePlan",

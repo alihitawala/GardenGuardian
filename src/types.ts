@@ -12,8 +12,8 @@ export interface Plant {
   };
   healthScore: number;
   healthTrend: 'improving' | 'stable' | 'declining';
-  lastAssessment: string;
-  scores: { date: string; score: number }[];
+  lastAssessmentTimestamp: string;
+  scores: { timestamp: string; score: number }[];
   dimensionalScores: {
     foliage: number;
     hydration: number;
@@ -23,28 +23,52 @@ export interface Plant {
     fruiting: number;
   };
   assessment: string;
+  representativeImageUrl?: string;
   recommendations: Recommendation[];
   watering: {
-    nextDate: string;
+    nextTimestamp: string;
     amount: string;
     frequency: string;
+    frequencyDays: number;
   };
+  alerts?: DashboardAlert[];
   photos: Photo[];
+}
+
+export interface WeatherData {
+  currentTemp: number;
+  highTemp: number;
+  lowTemp: number;
+  precipProb: number;
+  uvIndex: number;
+  windSpeed: number;
+  isHeatwave: boolean;
+  isFrost: boolean;
+  isRainy: boolean;
+  isWindy: boolean;
+}
+
+export interface DashboardAlert {
+  id: string;
+  type: 'red' | 'blue' | 'yellow';
+  message: string;
 }
 
 export interface Recommendation {
   id: string;
   priority: 'urgent' | 'moderate' | 'informational';
+  type: 'product' | 'action';
   action: string;
   explanation: string;
   product: string | null;
   owned: boolean;
+  weatherRationale?: string;
 }
 
 export interface Photo {
   id: string;
   url: string;
-  date: string;
+  timestamp: string;
   assessment?: string;
 }
 
@@ -57,7 +81,8 @@ export interface Supply {
   npk: string | null;
   quantity: string;
   depleted: boolean;
-  thumbnailUrl?: string;
+  uploadedImgUrl?: string;
+  highQualityImageUrl?: string;
   storeUrl?: string;
   applicationInstructions?: string;
   description?: string;
@@ -69,7 +94,7 @@ export interface CareLog {
   id: string;
   uid: string;
   plantId: string;
-  date: string;
+  timestamp: string;
   action: string;
   notes: string;
   supplyId?: string;

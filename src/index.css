@@ -5,9 +5,9 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", serif;
   
-  --color-garden-ink: #1a1a1a;
-  --color-garden-paper: #f5f5f0;
-  --color-garden-olive: #5A5A40;
+  --color-garden-ink: #333333;
+  --color-garden-paper: #FAF9F6;
+  --color-garden-olive: #556B2F;
 
   --color-background: var(--color-garden-paper);
   --color-foreground: var(--color-garden-ink);

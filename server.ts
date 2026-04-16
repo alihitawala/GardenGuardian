@@ -10,7 +10,7 @@ const PORT = 3000;
 
 app.use(cors());
 app.use((req, res, next) => {
-  console.log(`${req.method} ${req.url}`);
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
   next();
 });
 app.use(express.json({ limit: "50mb" }));
@@ -114,12 +114,58 @@ app.post("/api/care-logs", (req, res) => {
   res.json(newLog);
 });
 
-app.post("/api/upload", upload.single("image"), (req: any, res) => {
-  if (req.file) {
-    res.json({ url: `/uploads/${req.file.filename}` });
-  } else {
-    res.status(400).json({ error: "No file uploaded" });
+app.post("/api/upload-base64", (req, res) => {
+  console.log(`[${new Date().toISOString()}] Handling /api/upload-base64`);
+  try {
+    const { image, name } = req.body;
+    if (!image) {
+      console.warn("No image data in request body");
+      return res.status(400).json({ error: "No image data provided" });
+    }
+
+    const buffer = Buffer.from(image, 'base64');
+    const safeName = (name || 'photo.jpg').replace(/[^a-z0-9.]/gi, '_').toLowerCase();
+    const filename = `img-${Date.now()}-${safeName}`;
+    const uploadDir = path.join(process.cwd(), "public", "uploads");
+    
+    if (!fs.existsSync(uploadDir)) {
+      fs.mkdirSync(uploadDir, { recursive: true });
+    }
+
+    const filePath = path.join(uploadDir, filename);
+    console.log(`Writing file to: ${filePath}`);
+    fs.writeFileSync(filePath, buffer);
+    
+    if (fs.existsSync(filePath)) {
+      console.log(`File verified on disk: ${filename} (${buffer.length} bytes)`);
+    } else {
+      console.error(`File write failed: ${filename}`);
+      throw new Error("File was not saved to disk");
+    }
+    
+    res.json({ url: `/uploads/${filename}` });
+  } catch (error: any) {
+    console.error("Base64 upload error:", error);
+    res.status(500).json({ error: error.message || "Failed to save image" });
   }
+});
+
+app.post("/api/upload", (req, res, next) => {
+  console.log("Handling /api/upload request");
+  upload.single("image")(req, res, (err) => {
+    if (err) {
+      console.error("Multer error:", err);
+      return res.status(400).json({ error: err.message || "Upload failed" });
+    }
+    const multerReq = req as any;
+    if (multerReq.file) {
+      console.log("File uploaded successfully:", multerReq.file.filename);
+      res.json({ url: `/uploads/${multerReq.file.filename}` });
+    } else {
+      console.warn("No file in request");
+      res.status(400).json({ error: "No file uploaded" });
+    }
+  });
 });
 
 // Serve uploads
@@ -136,11 +182,22 @@ app.use("/api/*", (req, res) => {
 
 // Global error handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
-  console.error("Global Error Handler:", err);
+  console.error("Global Error Handler caught error:", err);
   if (err.type === "entity.too.large") {
     return res.status(413).json({ error: "Image is too large. Please try a smaller photo." });
   }
-  res.status(err.status || 500).json({ error: err.message || "Internal Server Error" });
+  res.status(err.status || 500).json({ 
+    error: err.message || "Internal Server Error",
+    stack: process.env.NODE_ENV === 'development' ? err.stack : undefined
+  });
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
 });
 
 // Vite middleware for development
@@ -159,6 +216,7 @@ async function startServer() {
     });
   }
 
+  console.log(`Attempting to start server on port ${PORT}...`);
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
